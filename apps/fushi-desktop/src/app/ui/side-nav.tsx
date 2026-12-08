@@ -1,12 +1,12 @@
 import { Match } from "effect";
 import type { ReactNode } from "react";
 
-import type { Library, Style } from "#/entities/library/index.ts";
-import { JudgeNav } from "#/pages/judge/index.ts";
-import { SongsNav } from "#/pages/songs/index.ts";
+import { JudgeNav } from "#/features/judge/index.ts";
+import { SongsNav } from "#/features/songs/index.ts";
 import { LABELS } from "#/shared/config/index.ts";
 import { hrefOf } from "#/shared/lib/index.ts";
 import type { Route } from "#/shared/lib/index.ts";
+import type { Library, Style } from "#/shared/library/index.ts";
 import { NavLink } from "#/shared/ui/index.ts";
 
 import { HabitsNav } from "./habits-nav.tsx";

@@ -1,8 +1,8 @@
 import { Option } from "effect";
 import type { ReactNode } from "react";
 
-import type { Library } from "#/entities/library/index.ts";
-import { StylesPage } from "#/pages/styles/index.ts";
+import { StylesPage } from "#/features/styles/index.ts";
+import type { Library } from "#/shared/library/index.ts";
 
 import { TopBar } from "./top-bar.tsx";
 

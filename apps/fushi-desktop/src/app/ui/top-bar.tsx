@@ -1,8 +1,8 @@
 import { Option } from "effect";
 import type { ReactNode } from "react";
 
-import type { Style } from "#/entities/library/index.ts";
 import { LABELS } from "#/shared/config/index.ts";
+import type { Style } from "#/shared/library/index.ts";
 
 export const TopBar = ({
   current: style,

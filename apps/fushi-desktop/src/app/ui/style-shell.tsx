@@ -2,8 +2,8 @@ import { Option } from "effect";
 import type { ReactNode } from "react";
 
 import { tabOf } from "#/app/model/tabs.ts";
-import type { Library, Style } from "#/entities/library/index.ts";
 import type { Route } from "#/shared/lib/index.ts";
+import type { Library, Style } from "#/shared/library/index.ts";
 
 import { StyleBody } from "./style-body.tsx";
 import { StyleTabs } from "./style-tabs.tsx";
