@@ -4,6 +4,6 @@ This workspace is the desktop app fushi. The owner groups songs into styles and 
 
 The Rust side keeps the library as `library.json` in the app's local data and reads the Chordonomicon genre tables that i68-presets builds. Do not put songs, the tables or the library in this repository or the installer.
 
-When you add a command, add it to `src-tauri/build.rs` and `capabilities/default.json`, then regenerate the bindings with `UPDATE_BINDINGS=1 cargo test -p fushi`.
+When you add a command, add it to `src-tauri/build.rs` and `src-tauri/capabilities/default.json`, then regenerate the bindings with `UPDATE_BINDINGS=1 cargo test -p fushi`.
 
 - The unit of the screens is a style, never a person: no author filter or column anywhere. The first screen is a grid of style cards with names only and an add card. Only MIDI tracks become `.fumx`, audio is for playback only, and a style comes out as one i68 preset.

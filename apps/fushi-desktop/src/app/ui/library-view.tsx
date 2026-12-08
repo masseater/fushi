@@ -2,9 +2,9 @@ import { useAtomValue } from "@effect/atom-react";
 import { Array as Arr, Option, pipe } from "effect";
 import type { ReactNode } from "react";
 
-import { useBaselines } from "#/entities/library/index.ts";
-import type { Library } from "#/entities/library/index.ts";
 import { routeAtom } from "#/shared/lib/index.ts";
+import { useBaselines } from "#/shared/library/index.ts";
+import type { Library } from "#/shared/library/index.ts";
 
 import { StartShell } from "./start-shell.tsx";
 import { StyleShell } from "./style-shell.tsx";

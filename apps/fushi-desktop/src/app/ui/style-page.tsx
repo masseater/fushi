@@ -1,14 +1,14 @@
 import { Array as Arr, Match, Option, pipe } from "effect";
 import type { ReactNode } from "react";
 
-import type { Library, Style } from "#/entities/library/index.ts";
-import { CategoryPage } from "#/pages/category/index.ts";
-import { ImportPage } from "#/pages/import/index.ts";
-import { JudgePage } from "#/pages/judge/index.ts";
-import { OverviewPage } from "#/pages/overview/index.ts";
-import { SongsPage } from "#/pages/songs/index.ts";
+import { CategoryPage } from "#/features/category/index.ts";
+import { ImportPage } from "#/features/import/index.ts";
+import { JudgePage } from "#/features/judge/index.ts";
+import { OverviewPage } from "#/features/overview/index.ts";
+import { SongsPage } from "#/features/songs/index.ts";
 import { CATEGORIES } from "#/shared/config/index.ts";
 import type { Route } from "#/shared/lib/index.ts";
+import type { Library, Style } from "#/shared/library/index.ts";
 
 export const StylePage = ({
   library,

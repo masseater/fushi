@@ -1,9 +1,9 @@
 import { Match } from "effect";
 import type { ReactNode } from "react";
 
-import { useLibrary } from "#/entities/library/index.ts";
-import type { Library } from "#/entities/library/index.ts";
 import type { Loaded } from "#/shared/lib/index.ts";
+import { useLibrary } from "#/shared/library/index.ts";
+import type { Library } from "#/shared/library/index.ts";
 import { Failure } from "#/shared/ui/index.ts";
 
 import { LibraryView } from "./library-view.tsx";
