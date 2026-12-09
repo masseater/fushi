@@ -8,6 +8,7 @@ import { cargoInputs } from "@r_masseater/msch/cargo-inputs";
 import { Option } from "effect";
 import { defineConfig } from "vite-plus";
 
+/** @hime5 fushi-desktop.vite-config.crate */
 const crate = {
   crate: "fushi",
   input: await cargoInputs({ directory: import.meta.dirname }),
