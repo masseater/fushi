@@ -18,8 +18,8 @@ const PAGE = 1;
 /** @hime5 fushi-desktop.route.rest */
 const REST = 2;
 
-/** @hime5 fushi-desktop.route.leading */
-const LEADING = /^#\/?/u;
+/** @hime5 fushi-desktop.route.hash */
+const HASH = "#";
 
 /** @hime5 fushi-desktop.route.slash */
 const SLASH = "/";
@@ -41,10 +41,21 @@ const PAGES: Readonly<Record<string, Build>> = {
   import: (style) => ({ page: "import", style }),
 };
 
+const stripLeading = (hash: string): string => {
+  if (!Str.startsWith(HASH)(hash)) {
+    return hash;
+  }
+  const rest = Str.slice(HASH.length)(hash);
+  if (Str.startsWith(SLASH)(rest)) {
+    return Str.slice(SLASH.length)(rest);
+  }
+  return rest;
+};
+
 const partsOf = (hash: string): readonly string[] =>
   pipe(
     hash,
-    Str.replace(LEADING, EMPTY),
+    stripLeading,
     Str.split(SLASH),
     Arr.map((part) => decodeURIComponent(part)),
   );
