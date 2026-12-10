@@ -21,7 +21,7 @@ const importSongs = Effect.gen(function* steps() {
   yield* act(() => userEvent.fill(page.getByRole("textbox", { name: "スタイル名" }), "歌もの"));
   yield* act(() => userEvent.click(page.getByRole("button", { name: "スタイルを追加" })));
   yield* visible(page.getByRole("heading", { name: "曲を取り込む" }));
-  yield* act(() => userEvent.upload(page.getByLabelText(/ここに置くか、選ぶ/u), [...SONG_FILES]));
+  yield* act(() => userEvent.upload(page.getByLabelText("ここに置くか、選ぶ"), [...SONG_FILES]));
   yield* visible(page.getByRole("link", { name: "坂道" }));
 });
 
