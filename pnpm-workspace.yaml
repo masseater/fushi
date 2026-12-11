@@ -27,7 +27,7 @@ catalog:
   "@opentelemetry/browser-instrumentation": 0.12.1
   "@r_masseater/i68": 0.3.14
   "@r_masseater/masseater-utils": 0.20.1
-  "@r_masseater/msch": 0.166.0
+  "@r_masseater/msch": 0.167.0
   "@r_masseater/song-format": 0.2.17
   "@effect/vitest": 4.2.0
   "@types/node": 26.6.11
