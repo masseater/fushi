@@ -1,5 +1,5 @@
 import { useAtom, useAtomSet } from "@effect/atom-react";
-import { cn } from "@r_masseater/masseater-utils/ui/cn";
+import { cn } from "@r_masseater/react-ui/cn";
 import { Upload } from "lucide-react";
 import { useCallback } from "react";
 import type { ChangeEvent, ReactNode } from "react";

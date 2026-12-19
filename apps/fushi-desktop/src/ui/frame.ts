@@ -1,4 +1,4 @@
-import { Array as Arr, pipe } from "effect";
+import { Array as Arr, Number as Num, pipe } from "effect";
 
 import type { SnippetNote } from "#/lib/index.ts";
 
@@ -20,16 +20,24 @@ const SHORTEST = 1;
 /** @hime5 fushi-desktop.frame.frame */
 export type Frame = Readonly<{ low: number; span: number; end: number }>;
 
-export const frameOf = (notes: readonly SnippetNote[]): Frame => {
+/** @hime5 fushi-desktop.frame.empty */
+const EMPTY: Frame = { low: -PADDING, span: PADDING + PADDING, end: SHORTEST };
+
+const frameOfSome = (notes: Arr.NonEmptyReadonlyArray<SnippetNote>): Frame => {
   const pitches = pipe(
     notes,
     Arr.map((note) => note.midi),
   );
-  const low = Math.min(...pitches) - PADDING;
-  const high = Math.max(...pitches) + PADDING;
-  const ends = pipe(
+  const low = Arr.min(pitches, Num.Order) - PADDING;
+  const high = Arr.max(pitches, Num.Order) + PADDING;
+  const end = pipe(
     notes,
     Arr.map((note) => note.start + note.length),
+    Arr.prepend(SHORTEST),
+    Arr.max(Num.Order),
   );
-  return { low, span: high - low, end: Math.max(SHORTEST, ...ends) };
+  return { low, span: high - low, end };
 };
+
+export const frameOf = (notes: readonly SnippetNote[]): Frame =>
+  pipe(notes, Arr.match({ onEmpty: () => EMPTY, onNonEmpty: frameOfSome }));
