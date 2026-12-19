@@ -18,22 +18,25 @@ type Shown = Readonly<{ library: Library; style: Style; habit: Option.Option<str
 const judgingView =
   ({ library, style, habit }: Shown) =>
   (judging: Judging): ReactNode =>
-    Option.match(shownOf(judging.split)(habit), {
-      onNone: () => (
-        <JudgeMessage>
-          <p className="text-muted-foreground text-sm">{LABELS.noHabits}</p>
-        </JudgeMessage>
-      ),
-      onSome: (candidate) => (
-        <HabitView
-          key={candidate.key}
-          library={library}
-          current={style}
-          judging={judging}
-          candidate={candidate}
-        />
-      ),
-    });
+    habit.pipe(
+      shownOf(judging.split),
+      Option.match({
+        onNone: () => (
+          <JudgeMessage>
+            <p className="text-muted-foreground text-sm">{LABELS.noHabits}</p>
+          </JudgeMessage>
+        ),
+        onSome: (candidate) => (
+          <HabitView
+            key={candidate.key}
+            library={library}
+            current={style}
+            judging={judging}
+            candidate={candidate}
+          />
+        ),
+      }),
+    );
 
 const viewOf = (shown: Shown): ((loaded: Loaded<Judging>) => ReactNode) =>
   Match.type<Loaded<Judging>>().pipe(

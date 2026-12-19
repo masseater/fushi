@@ -1,5 +1,5 @@
 import { useAtom } from "@effect/atom-react";
-import { cn } from "@r_masseater/masseater-utils/ui/cn";
+import { cn } from "@r_masseater/react-ui/cn";
 import { Option } from "effect";
 import { useCallback } from "react";
 import type { ReactNode } from "react";

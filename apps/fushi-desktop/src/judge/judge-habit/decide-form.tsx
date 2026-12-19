@@ -1,5 +1,5 @@
 import { useAtomSet } from "@effect/atom-react";
-import { Button } from "@r_masseater/masseater-utils/ui/button";
+import { Button } from "@r_masseater/react-ui/button";
 import { useCallback } from "react";
 import type { ReactNode, SubmitEvent } from "react";
 

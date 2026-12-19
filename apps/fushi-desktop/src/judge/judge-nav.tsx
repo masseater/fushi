@@ -20,7 +20,10 @@ export const JudgeNav = ({
     return [];
   }
   const { split } = judging.value;
-  const current = Option.map(shownOf(split)(habit), (shown) => shown.key);
+  const current = habit.pipe(
+    shownOf(split),
+    Option.map((shown) => shown.key),
+  );
   return (
     <>
       <NavHeading>

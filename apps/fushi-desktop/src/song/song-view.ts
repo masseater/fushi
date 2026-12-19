@@ -102,14 +102,14 @@ const snippetOf =
   (bar: number): Snippet => {
     const inRange = pipe(
       soundings,
-      Arr.filter((sounding) => sounding.bar >= bar - BEFORE && sounding.bar <= bar),
+      Arr.filter((sounding) => Num.between(sounding.bar, { minimum: bar - BEFORE, maximum: bar })),
     );
     const from = pipe(
       inRange,
       Arr.map((sounding) => sounding.start),
       Arr.match({
         onEmpty: () => FIRST_TICK,
-        onNonEmpty: (starts) => Math.min(...starts),
+        onNonEmpty: Arr.min(Num.Order),
       }),
     );
     return {

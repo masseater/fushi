@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { Button } from "@r_masseater/masseater-utils/ui/button";
+import { Button } from "@r_masseater/react-ui/button";
 import { Array as Arr, Option } from "effect";
 import type { ReactNode } from "react";
 
