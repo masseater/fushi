@@ -14,7 +14,7 @@ pub async fn export_preset(app: AppHandle, name: String, json: String) -> Answer
         .dialog()
         .file()
         .set_file_name(format!("{name}.json"))
-        .add_filter("i68", &EXTENSIONS)
+        .add_filter("fumx", &EXTENSIONS)
         .blocking_save_file();
     let Some(chosen) = chosen else {
         return Ok(false);

@@ -1,4 +1,4 @@
-import type { Place } from "@r_masseater/i68/habits";
+import type { Place } from "@r_masseater/fumx/presets";
 import { Option, pipe } from "effect";
 import type { ReactNode } from "react";
 

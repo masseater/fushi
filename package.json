@@ -2,7 +2,7 @@
   "name": "fushi-repository",
   "version": "0.0.1",
   "private": true,
-  "description": "Repository of fushi, a desktop app that finds the habits a style's songs share and turns them into i68 style rules.",
+  "description": "Repository of fushi, a desktop app that finds the habits a style's songs share and turns them into fumx style rules.",
   "license": "AGPL-3.0-only",
   "author": {
     "name": "masseater",

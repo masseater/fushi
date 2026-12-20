@@ -1,4 +1,4 @@
-import type { Subject } from "@r_masseater/i68/habits";
+import type { Subject } from "@r_masseater/fumx/presets";
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 import { SecureRandom } from "effect/crypto";
 import { Atom, AtomRegistry } from "effect/reactivity";

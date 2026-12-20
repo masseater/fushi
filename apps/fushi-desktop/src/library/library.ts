@@ -1,4 +1,4 @@
-import { SubjectSchema } from "@r_masseater/i68/habits";
+import { SubjectSchema } from "@r_masseater/fumx/presets";
 import { Array as Arr, Schema, pipe } from "effect";
 import type { Option } from "effect";
 

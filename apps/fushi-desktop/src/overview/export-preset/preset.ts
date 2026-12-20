@@ -1,5 +1,5 @@
-import { StyleRulesSchema } from "@r_masseater/i68/habits";
-import type { HabitKind, HabitRule, StyleRules } from "@r_masseater/i68/habits";
+import { StyleRulesSchema } from "@r_masseater/fumx/presets";
+import type { HabitKind, HabitRule, StyleRules } from "@r_masseater/fumx/presets";
 import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
 
 import { savePresetText } from "#/api/index.ts";
