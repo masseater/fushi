@@ -1,6 +1,6 @@
 import { RegistryProvider } from "@effect/atom-react";
 import { describe, expect, it } from "@effect/vitest";
-import { StyleRulesSchema } from "@r_masseater/i68/habits";
+import { StyleRulesSchema } from "@r_masseater/fumx/presets";
 import { mockIPC } from "@tauri-apps/api/mocks";
 import { Effect, Option, Schema, Record as Rec, pipe, Array as Arr } from "effect";
 import type { Scope } from "effect";
@@ -163,7 +163,9 @@ const seeRuleUnderAim = Effect.gen(function* steps() {
 
 const exportPreset = Effect.fnUntraced(function* steps(disk: FakeDisk) {
   yield* act(() => userEvent.click(page.getByRole("link", { name: "癖", exact: true })));
-  yield* act(() => userEvent.click(page.getByRole("button", { name: "i68 プリセットを書き出す" })));
+  yield* act(() =>
+    userEvent.click(page.getByRole("button", { name: "fumx プリセットを書き出す" })),
+  );
   yield* act(() => expect.poll(() => Option.isSome(disk.exported())).toBe(true));
   return yield* disk.exported().pipe(
     Option.getOrElse(() => ""),
@@ -198,7 +200,7 @@ describe("fushi", () => {
     }),
   );
 
-  it.live("exports the kept habit as an i68 preset", () =>
+  it.live("exports the kept habit as a fumx preset", () =>
     Effect.gen(function* test() {
       const disk = fakeCommands();
       yield* mount;

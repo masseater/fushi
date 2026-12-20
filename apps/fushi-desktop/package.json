@@ -2,7 +2,7 @@
   "name": "fushi-desktop",
   "version": "0.0.0",
   "private": true,
-  "description": "Desktop app that finds the habits a style's songs share and turns them into i68 style rules.",
+  "description": "Desktop app that finds the habits a style's songs share and turns them into fumx style rules.",
   "type": "module",
   "imports": {
     "#/*": "./src/*"
@@ -16,10 +16,9 @@
     "@opentelemetry/exporter-trace-otlp-http": "catalog:",
     "@opentelemetry/sdk-logs": "catalog:",
     "@opentelemetry/sdk-trace": "catalog:",
-    "@r_masseater/i68": "catalog:",
+    "@r_masseater/fumx": "catalog:",
     "@r_masseater/masseater-utils": "catalog:",
     "@r_masseater/react-ui": "catalog:",
-    "@r_masseater/song-format": "catalog:",
     "@tauri-apps/api": "catalog:",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",

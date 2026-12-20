@@ -35,7 +35,7 @@
       "icons/icon.ico"
     ],
     "publisher": "masseater",
-    "shortDescription": "曲から作風の癖を見つけて i68 のルールにする",
+    "shortDescription": "曲から作風の癖を見つけて fumx のルールにする",
     "copyright": "© masseater",
     "windows": {
       "nsis": {
