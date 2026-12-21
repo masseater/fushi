@@ -41,4 +41,4 @@ debug = true
 strip = "none"
 
 [patch.crates-io]
-tauri-macros = { path = "patches/crates/tauri-macros" } # exit: crate:tauri-macros@>2.8.0
+tauri-macros = { path = "patches/crates/tauri-macros" } # exit: crate:tauri-macros@>3.0.0-alpha.5
