@@ -5,9 +5,9 @@ importers:
 
   .:
     configDependencies:
-      '@r_masseater/masseater-utils':
-        specifier: 0.20.1
-        version: 0.20.1
+      '@r_masseater/desktop-shell':
+        specifier: 0.12.2
+        version: 0.12.2
     packageManagerDependencies:
       pnpm:
         specifier: 12.24.0
@@ -103,8 +103,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@r_masseater/masseater-utils@0.20.1':
-    resolution: {integrity: sha512-J0epe00lKO2ZsguqxKqgfOR7CpIbL5SNQSluOomGbdJzPWwn9Y1PMt2G1UjhVvsug1O89GfLZ7HxJmhXa/USmg==}
+  '@r_masseater/desktop-shell@0.12.2':
+    resolution: {integrity: sha512-Z+QGV6vEcg0CzicGRld/68V4IcgTct2jb6o500kWV0PjIVZD5WVcpBO4qMyUT+uFouWFD+b29L8YcWymXD0rpg==}
 
   pnpm@12.24.0:
     resolution: {integrity: sha512-X5D1CkiqQPAdxDvTrLUoki/YmdO5CQFf2yOvc7sxxXjynOspvppNbwFGrbNCBqrDMnlgQ8xQJLgV73YojLrHZw==}
@@ -161,7 +161,7 @@ snapshots:
   '@pnpm/exe.win32-x64@12.24.0':
     optional: true
 
-  '@r_masseater/masseater-utils@0.20.1': {}
+  '@r_masseater/desktop-shell@0.12.2': {}
 
   pnpm@12.24.0:
     optionalDependencies:
@@ -215,18 +215,18 @@ catalogs:
     '@opentelemetry/sdk-trace':
       specifier: 3.1.1
       version: 3.1.1
+    '@r_masseater/desktop-shell':
+      specifier: 0.12.2
+      version: 0.12.2
     '@r_masseater/fumx':
       specifier: 0.16.0
       version: 0.16.0
-    '@r_masseater/masseater-utils':
-      specifier: 0.20.1
-      version: 0.20.1
     '@r_masseater/msch':
       specifier: 0.191.4
       version: 0.191.4
     '@r_masseater/react-ui':
-      specifier: 0.6.3
-      version: 0.6.3
+      specifier: 0.6.4
+      version: 0.6.4
     '@tailwindcss/vite':
       specifier: 4.3.5
       version: 4.3.5
@@ -332,9 +332,9 @@ importers:
       '@effect/tsgo':
         specifier: catalog:stack
         version: 0.78.0
-      '@r_masseater/masseater-utils':
+      '@r_masseater/desktop-shell':
         specifier: 'catalog:'
-        version: 0.20.1(4504864e6bf6b66bd71613cd7c7322d8)
+        version: 0.12.2(7b9a55f954d9b492a380971c88588291)
       '@r_masseater/msch':
         specifier: 'catalog:'
         version: 0.191.4(adb1a1a198a1197c022d9ea2899f8ebb)
@@ -389,15 +389,15 @@ importers:
       '@opentelemetry/sdk-trace':
         specifier: 'catalog:'
         version: 3.1.1(@opentelemetry/api@1.10.0)
+      '@r_masseater/desktop-shell':
+        specifier: 'catalog:'
+        version: 0.12.2(7b9a55f954d9b492a380971c88588291)
       '@r_masseater/fumx':
         specifier: 'catalog:'
         version: 0.16.0(@effect/platform-node-shared@4.2.0(effect@4.2.1))(@effect/sql-sqlite-node@4.2.1(effect@4.2.1))(@npmcli/package-json@8.0.1)(@pnpm/deps.path@1101.0.11)(@pnpm/lockfile.fs@1100.2.20(@pnpm/logger@1100.0.0))(@pnpm/workspace.projects-reader@1101.1.9(@pnpm/logger@1100.0.0))(@pnpm/workspace.workspace-manifest-reader@1100.3.4)(@pnpm/workspace.workspace-manifest-writer@1100.2.13)(@r_masseater/quinvaro@0.2.0(effect@4.2.1)(minimatch@11.0.17))(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.11)(jiti@2.7.0)(typescript@7.1.0-beta)(yaml@2.9.1))(@vscode/tree-sitter-wasm@0.3.1)(effect@4.2.1)(unbash@6.0.6)(vite-plus@1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(typescript@7.1.0-beta)(yaml@2.9.1))
-      '@r_masseater/masseater-utils':
-        specifier: 'catalog:'
-        version: 0.20.1(4504864e6bf6b66bd71613cd7c7322d8)
       '@r_masseater/react-ui':
         specifier: 'catalog:'
-        version: 0.6.3(@fontsource-variable/roboto-flex@5.3.2)(@vitest/browser-playwright@5.1.2)(class-variance-authority@0.7.1)(clsx@2.1.1)(dejavu-fonts-ttf@2.37.3)(effect@4.2.1)(playwright@1.65.1)(radix-ui@1.8.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(tailwind-merge@3.7.1)(tailwindcss@4.3.5)(tw-animate-css@1.5.0)(vite-plus@1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(typescript@7.1.0-beta)(yaml@2.9.1))
+        version: 0.6.4(@fontsource-variable/roboto-flex@5.3.2)(@vitest/browser-playwright@5.1.2)(class-variance-authority@0.7.1)(clsx@2.1.1)(dejavu-fonts-ttf@2.37.3)(effect@4.2.1)(playwright@1.65.1)(radix-ui@1.8.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(tailwind-merge@3.7.1)(tailwindcss@4.3.5)(tw-animate-css@1.5.0)(vite-plus@1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(typescript@7.1.0-beta)(yaml@2.9.1))
       '@tauri-apps/api':
         specifier: 'catalog:'
         version: 2.13.0
@@ -646,13 +646,6 @@ packages:
     engines: {node: '>=22.19.0'}
     peerDependencies:
       effect: ^4.2.0
-
-  '@effect/platform-node@4.2.0':
-    resolution: {integrity: sha512-WkG7WrPHMqwt4qEZJ7areQD3jrCqErPsfcwpi/qqgC2aw5ylkIf5iabNxKxzVyyqkkrM6Dmp5BKwZZ+9SXQKHw==}
-    engines: {node: '>=22.19.0'}
-    peerDependencies:
-      effect: ^4.2.0
-      redis: '>=5.1.0 <7.0.0'
 
   '@effect/sql-sqlite-node@4.2.1':
     resolution: {integrity: sha512-0GB2+aieNykbrC2IDNURRm1elicgk7TVxXRK0kIB1c50RCrE7XaVUKtzisXFsBt5+GY92gqwx7f32h8eNjb/0Q==}
@@ -1605,6 +1598,69 @@ packages:
       '@anthropic-ai/claude-agent-sdk':
         optional: true
 
+  '@r_masseater/desktop-shell@0.12.2':
+    resolution: {integrity: sha512-Z+QGV6vEcg0CzicGRld/68V4IcgTct2jb6o500kWV0PjIVZD5WVcpBO4qMyUT+uFouWFD+b29L8YcWymXD0rpg==}
+    engines: {node: '>=26.13.1'}
+    peerDependencies:
+      '@effect/atom-react': '>=4.1.7'
+      '@effect/platform-node-shared': ^4.1.0
+      '@opentelemetry/browser-instrumentation': '>=0.12.1'
+      '@opentelemetry/browser-sdk': '>=0.9.1'
+      '@opentelemetry/exporter-logs-otlp-http': '>=0.301.2'
+      '@opentelemetry/exporter-trace-otlp-http': '>=0.301.2'
+      '@opentelemetry/sdk-logs': '>=3.1.1'
+      '@opentelemetry/sdk-trace': '>=3.1.1'
+      '@r_masseater/node-repo': 0.17.0
+      '@r_masseater/react-ui': 0.6.4
+      '@tailwindcss/vite': ^4.3.5
+      '@tauri-apps/api': ^2.13.0
+      '@vitejs/plugin-react': '>=6.3.0'
+      '@vitest/browser-playwright': '>=5.1.2'
+      dejavu-fonts-ttf: '>=2.37.3'
+      effect: ^4.1.0
+      lucide-react: '>=1.83.0'
+      niconico-embed-player: '>=0.1.2'
+      playwright: '>=1.65.1'
+      react: ^19.3.1
+      vite-plus: ^1.10.0
+    peerDependenciesMeta:
+      '@effect/atom-react':
+        optional: true
+      '@effect/platform-node-shared':
+        optional: true
+      '@opentelemetry/browser-instrumentation':
+        optional: true
+      '@opentelemetry/browser-sdk':
+        optional: true
+      '@opentelemetry/exporter-logs-otlp-http':
+        optional: true
+      '@opentelemetry/exporter-trace-otlp-http':
+        optional: true
+      '@opentelemetry/sdk-logs':
+        optional: true
+      '@opentelemetry/sdk-trace':
+        optional: true
+      '@tailwindcss/vite':
+        optional: true
+      '@tauri-apps/api':
+        optional: true
+      '@vitejs/plugin-react':
+        optional: true
+      '@vitest/browser-playwright':
+        optional: true
+      dejavu-fonts-ttf:
+        optional: true
+      lucide-react:
+        optional: true
+      niconico-embed-player:
+        optional: true
+      playwright:
+        optional: true
+      react:
+        optional: true
+      vite-plus:
+        optional: true
+
   '@r_masseater/fu4-darwin-arm64@0.25.1':
     resolution: {integrity: sha512-Ra/ZPZkfBLYq32WPPg4zCcK0Q3/9Yk74aaa1lyKCcADMxAdHk3e2t4IPM43XIMsmVXLspk/Lbr9EXTRRcme6Xw==}
     engines: {node: '>=26.13.1'}
@@ -1690,144 +1746,6 @@ packages:
       '@effect/platform-node-shared': ^4.1.0
       effect: ^4.1.0
       tsrs: '>=7.1.0-beta.tsrs7'
-
-  '@r_masseater/masseater-utils@0.20.1':
-    resolution: {integrity: sha512-J0epe00lKO2ZsguqxKqgfOR7CpIbL5SNQSluOomGbdJzPWwn9Y1PMt2G1UjhVvsug1O89GfLZ7HxJmhXa/USmg==}
-    engines: {node: '>=26.13.1'}
-    peerDependencies:
-      '@alchemy.run/cloudflare': ^2.0.0-beta.85
-      '@anthropic-ai/claude-agent-sdk': '>=0.3.332'
-      '@bufbuild/protobuf': '>=2.17.0'
-      '@effect/atom-react': '>=4.1.7'
-      '@effect/platform-node': '>=4.1.5'
-      '@effect/sql-sqlite-node': '>=4.1.5'
-      '@fontsource-variable/roboto-flex': '>=5.3.0'
-      '@npmcli/package-json': '>=8.0.1'
-      '@opentelemetry/api': '>=1.10.0'
-      '@opentelemetry/browser-instrumentation': '>=0.12.1'
-      '@opentelemetry/browser-sdk': '>=0.9.1'
-      '@opentelemetry/exporter-logs-otlp-http': '>=0.301.2'
-      '@opentelemetry/exporter-trace-otlp-http': '>=0.301.2'
-      '@opentelemetry/sdk-logs': '>=3.1.1'
-      '@opentelemetry/sdk-node': '>=0.301.2'
-      '@opentelemetry/sdk-trace': '>=3.1.1'
-      '@pnpm/deps.path': '>=1101.0.11'
-      '@pnpm/lockfile.fs': '>=1100.2.20'
-      '@pnpm/workspace.projects-reader': '>=1101.1.9'
-      '@pnpm/workspace.workspace-manifest-reader': '>=1100.3.4'
-      '@pnpm/workspace.workspace-manifest-writer': '>=1100.2.13'
-      '@tailwindcss/vite': ^4.3.5
-      '@tanstack/react-start': ^1.169.4
-      '@tauri-apps/api': ^2.13.0
-      '@vitejs/plugin-react': '>=6.3.0'
-      '@vitest/browser-playwright': '>=5.1.1'
-      alchemy: ^2.0.0-beta.85
-      class-variance-authority: '>=0.7.1'
-      clsx: '>=2.1.1'
-      dejavu-fonts-ttf: '>=2.37.3'
-      effect: ^4.1.0
-      elysia: ^1.4.30
-      lucide-react: '>=1.83.0'
-      niconico-embed-player: '>=0.1.2'
-      playwright: '>=1.65.1'
-      quicktype-core: '>=26.0.0'
-      radix-ui: '>=1.8.1'
-      react: ^19.3.1
-      srvx: '>=1.0.8'
-      tailwind-merge: '>=3.7.1'
-      tailwindcss: ^4.3.5
-      ts-content-mapper: '>=0.1.1'
-      tw-animate-css: '>=1.4.0'
-      vite-plus: ^1.8.0
-    peerDependenciesMeta:
-      '@alchemy.run/cloudflare':
-        optional: true
-      '@anthropic-ai/claude-agent-sdk':
-        optional: true
-      '@bufbuild/protobuf':
-        optional: true
-      '@effect/atom-react':
-        optional: true
-      '@effect/platform-node':
-        optional: true
-      '@effect/sql-sqlite-node':
-        optional: true
-      '@fontsource-variable/roboto-flex':
-        optional: true
-      '@npmcli/package-json':
-        optional: true
-      '@opentelemetry/api':
-        optional: true
-      '@opentelemetry/browser-instrumentation':
-        optional: true
-      '@opentelemetry/browser-sdk':
-        optional: true
-      '@opentelemetry/exporter-logs-otlp-http':
-        optional: true
-      '@opentelemetry/exporter-trace-otlp-http':
-        optional: true
-      '@opentelemetry/sdk-logs':
-        optional: true
-      '@opentelemetry/sdk-node':
-        optional: true
-      '@opentelemetry/sdk-trace':
-        optional: true
-      '@pnpm/deps.path':
-        optional: true
-      '@pnpm/lockfile.fs':
-        optional: true
-      '@pnpm/workspace.projects-reader':
-        optional: true
-      '@pnpm/workspace.workspace-manifest-reader':
-        optional: true
-      '@pnpm/workspace.workspace-manifest-writer':
-        optional: true
-      '@tailwindcss/vite':
-        optional: true
-      '@tanstack/react-start':
-        optional: true
-      '@tauri-apps/api':
-        optional: true
-      '@vitejs/plugin-react':
-        optional: true
-      '@vitest/browser-playwright':
-        optional: true
-      alchemy:
-        optional: true
-      class-variance-authority:
-        optional: true
-      clsx:
-        optional: true
-      dejavu-fonts-ttf:
-        optional: true
-      effect:
-        optional: true
-      elysia:
-        optional: true
-      lucide-react:
-        optional: true
-      niconico-embed-player:
-        optional: true
-      playwright:
-        optional: true
-      quicktype-core:
-        optional: true
-      radix-ui:
-        optional: true
-      react:
-        optional: true
-      srvx:
-        optional: true
-      tailwind-merge:
-        optional: true
-      tailwindcss:
-        optional: true
-      ts-content-mapper:
-        optional: true
-      tw-animate-css:
-        optional: true
-      vite-plus:
-        optional: true
 
   '@r_masseater/mdlct@0.25.1':
     resolution: {integrity: sha512-rSYCihkjyasqIY7X8P8YAYPZOw5gYcC6zmcdM6ORN8Ymy+OcksPjymcS0mpkifFtRfiOJpsBpkFvPHa1FSURaw==}
@@ -1942,8 +1860,8 @@ packages:
       minimatch:
         optional: true
 
-  '@r_masseater/react-ui@0.6.3':
-    resolution: {integrity: sha512-gtC1vT1aoZgPr4zR4iR695Gw3PfcD/tngXqdpuXXcnDQVEDFIkI1l1CK9fuiVpHiob9CgAJkE6MTKpV/8gwJjg==}
+  '@r_masseater/react-ui@0.6.4':
+    resolution: {integrity: sha512-HzIq24AxM6QGd4LzU86T3FH9jvnVZ33TSDCpJyzc8FdjZJ4uX8rBGv0kNydK+jxBpcztk7NMHsH9sKuaSmhaGQ==}
     engines: {node: '>=26.13.1'}
     peerDependencies:
       '@fontsource-variable/roboto-flex': '>=5.3.0'
@@ -1957,7 +1875,7 @@ packages:
       react: ^19.3.1
       tailwind-merge: '>=3.7.1'
       tailwindcss: ^4.3.5
-      tw-animate-css: '>=1.4.0'
+      tw-animate-css: '>=1.5.0'
       vite-plus: ^1.10.0
     peerDependenciesMeta:
       '@fontsource-variable/roboto-flex':
@@ -2767,42 +2685,6 @@ packages:
 
   '@radix-ui/rect@1.1.3':
     resolution: {integrity: sha512-JtyZR+mqgBibTo8xea3B6ZRmzZiM/YeVBtUkas6zMuXjAlfIFIW2FgqeM9eLyvEaYX66vr6DJMK+4U6LV0KhNw==}
-
-  '@redis/bloom@6.4.0':
-    resolution: {integrity: sha512-haBv1OKeJoKxoAxwKEHPDKdoZaLIuWAKNr4VFRF2C3Rjjn7Ese5fijEW6295rMBIyddZfuIOcvH1aZ/yKzy8vQ==}
-    engines: {node: '>= 20.0.0'}
-    peerDependencies:
-      '@redis/client': ^6.4.0
-
-  '@redis/client@6.4.0':
-    resolution: {integrity: sha512-XEFSX0W1BUVFwtWC41vk5P/U5CqvacBWypFbmYHdF1gJeIYWWmEzsM2R5mPb+65SdODFQk7xuuMPFP6s1t9nhw==}
-    engines: {node: '>= 20.0.0'}
-    peerDependencies:
-      '@node-rs/xxhash': ^1.1.0
-      '@opentelemetry/api': '>=1 <2'
-    peerDependenciesMeta:
-      '@node-rs/xxhash':
-        optional: true
-      '@opentelemetry/api':
-        optional: true
-
-  '@redis/json@6.4.0':
-    resolution: {integrity: sha512-Dtxn3c2u5H5r3MA6kMrFI6iSOo4BIwibwkep94BMBD5ba1Eik1UYIwInX9lZ10RdUT4+BD7ZS9lAoORBvXUEYg==}
-    engines: {node: '>= 20.0.0'}
-    peerDependencies:
-      '@redis/client': ^6.4.0
-
-  '@redis/search@6.4.0':
-    resolution: {integrity: sha512-B4L2OD5BMwbOYewQ9KGJfukLUkRQz1gc91TEOxz76KLeJsLbHB0XXa7sKMNoB3JURPWvhuY0PE04fHQVYZPZKg==}
-    engines: {node: '>= 20.0.0'}
-    peerDependencies:
-      '@redis/client': ^6.4.0
-
-  '@redis/time-series@6.4.0':
-    resolution: {integrity: sha512-5QpeIlX/r0h0//JfJ8h4/Il9i0SGHhnOkdcocOhFDp0pb8VgVCEkxeCkUx8IR3g3rlq+uiPIf4NCueveHS9Vbw==}
-    engines: {node: '>= 20.0.0'}
-    peerDependencies:
-      '@redis/client': ^6.4.0
 
   '@rolldown/binding-android-arm-eabi@1.5.1':
     resolution: {integrity: sha512-ZGJ1GJMeVhFHiNbnHbct7YzanG2lBXfP1hiKVck278QOe2jQhPttXQ+euA1UbwrR9QgL057bMzJZVICpFnbXAQ==}
@@ -5685,10 +5567,6 @@ packages:
     resolution: {integrity: sha512-7urDNDyx3oJt9NGkymzT3qudju76BoJhT6ICWclx6274zxMeSUOhyiceHscSBk4Lfbs0IYpjOjUwLkaOzrsJdQ==}
     engines: {node: '>=22.13'}
 
-  redis@6.4.0:
-    resolution: {integrity: sha512-8Xk9zRovBNDzIO3xRi036QFgijIZKeIPjQJ5VhgxV8nxkxDP5GlE5se71G1I4TnUTojbCtmfKzXpioxlDhHJvg==}
-    engines: {node: '>= 20.0.0'}
-
   reflect.getprototypeof@1.0.10:
     resolution: {integrity: sha512-00o4I+DVrefhv+nX0ulyi3biSHCPDe+yLv5o/p6d/UVlirijB8E16FtfwSAi4g3tcqrQ4lRAqQSoFEZJehYEcw==}
     engines: {node: '>= 0.4'}
@@ -6123,10 +6001,6 @@ packages:
 
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
-
-  undici@8.14.0:
-    resolution: {integrity: sha512-MqM6wqORYo0jb1WFUwFKZTFWFz6VeBMPj9op5Hq+RvlrQjISQCyLEfx5+/iqOLWC/LL1HliJ5t0NP1BgYpXeVQ==}
-    engines: {node: '>=22.19.0'}
 
   unicorn-magic@0.3.0:
     resolution: {integrity: sha512-+QBBXBCvifc56fsbuxZQ6Sic3wqqc3WWaqxs58gvJrcOuN83HGTCwz3oS5phzU9LthRNE9VrJCFCLUgHeeFnfA==}
@@ -6631,17 +6505,6 @@ snapshots:
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
-
-  '@effect/platform-node@4.2.0(effect@4.2.1)(redis@6.4.0(@opentelemetry/api@1.10.0))':
-    dependencies:
-      '@effect/platform-node-shared': 4.2.0(effect@4.2.1)
-      effect: 4.2.1
-      redis: 6.4.0(@opentelemetry/api@1.10.0)
-      undici: 8.14.0
-    transitivePeerDependencies:
-      - bufferutil
-      - utf-8-validate
-    optional: true
 
   '@effect/sql-sqlite-node@4.2.1(effect@4.2.1)':
     dependencies:
@@ -7488,6 +7351,30 @@ snapshots:
       - unbash
       - vite-plus
 
+  '@r_masseater/desktop-shell@0.12.2(7b9a55f954d9b492a380971c88588291)':
+    dependencies:
+      '@r_masseater/node-repo': 0.17.0(@effect/platform-node-shared@4.2.0(effect@4.2.1))(@effect/sql-sqlite-node@4.2.1(effect@4.2.1))(@npmcli/package-json@8.0.1)(@pnpm/deps.path@1101.0.11)(@pnpm/lockfile.fs@1100.2.20(@pnpm/logger@1100.0.0))(@pnpm/workspace.projects-reader@1101.1.9(@pnpm/logger@1100.0.0))(@pnpm/workspace.workspace-manifest-reader@1100.3.4)(@pnpm/workspace.workspace-manifest-writer@1100.2.13)(@r_masseater/quinvaro@0.2.0(effect@4.2.1)(minimatch@11.0.17))(@vscode/tree-sitter-wasm@0.3.1)(effect@4.2.1)(unbash@6.0.6)(vite-plus@1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(typescript@7.1.0-beta)(yaml@2.9.1))
+      '@r_masseater/react-ui': 0.6.4(@fontsource-variable/roboto-flex@5.3.2)(@vitest/browser-playwright@5.1.2)(class-variance-authority@0.7.1)(clsx@2.1.1)(dejavu-fonts-ttf@2.37.3)(effect@4.2.1)(playwright@1.65.1)(radix-ui@1.8.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(tailwind-merge@3.7.1)(tailwindcss@4.3.5)(tw-animate-css@1.5.0)(vite-plus@1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(typescript@7.1.0-beta)(yaml@2.9.1))
+      effect: 4.2.1
+    optionalDependencies:
+      '@effect/atom-react': 4.2.1(effect@4.2.1)(react@19.3.1)(scheduler@0.28.0)
+      '@effect/platform-node-shared': 4.2.0(effect@4.2.1)
+      '@opentelemetry/browser-instrumentation': 0.12.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/browser-sdk': 0.9.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/exporter-logs-otlp-http': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/exporter-trace-otlp-http': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-logs': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-trace': 3.1.1(@opentelemetry/api@1.10.0)
+      '@tailwindcss/vite': 4.3.5(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.11)(jiti@2.7.0)(typescript@7.1.0-beta)(yaml@2.9.1))
+      '@tauri-apps/api': 2.13.0
+      '@vitejs/plugin-react': 6.3.0(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.11)(jiti@2.7.0)(typescript@7.1.0-beta)(yaml@2.9.1))
+      '@vitest/browser-playwright': 5.1.2(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.11)(jiti@2.7.0)(typescript@7.1.0-beta)(yaml@2.9.1))(playwright@1.65.1)(vitest@5.1.2)
+      dejavu-fonts-ttf: 2.37.3
+      lucide-react: 1.83.0(@types/react@19.3.3)(react@19.3.1)
+      playwright: 1.65.1
+      react: 19.3.1
+      vite-plus: 1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(typescript@7.1.0-beta)(yaml@2.9.1)
+
   '@r_masseater/fu4-darwin-arm64@0.25.1':
     optional: true
 
@@ -7595,42 +7482,6 @@ snapshots:
       - ts-content-mapper
       - unbash
       - vite-plus
-
-  '@r_masseater/masseater-utils@0.20.1(4504864e6bf6b66bd71613cd7c7322d8)':
-    optionalDependencies:
-      '@effect/atom-react': 4.2.1(effect@4.2.1)(react@19.3.1)(scheduler@0.28.0)
-      '@effect/platform-node': 4.2.0(effect@4.2.1)(redis@6.4.0(@opentelemetry/api@1.10.0))
-      '@effect/sql-sqlite-node': 4.2.1(effect@4.2.1)
-      '@fontsource-variable/roboto-flex': 5.3.2
-      '@npmcli/package-json': 8.0.1
-      '@opentelemetry/api': 1.10.0
-      '@opentelemetry/browser-instrumentation': 0.12.1(@opentelemetry/api@1.10.0)
-      '@opentelemetry/browser-sdk': 0.9.1(@opentelemetry/api@1.10.0)
-      '@opentelemetry/exporter-logs-otlp-http': 0.301.2(@opentelemetry/api@1.10.0)
-      '@opentelemetry/exporter-trace-otlp-http': 0.301.2(@opentelemetry/api@1.10.0)
-      '@opentelemetry/sdk-logs': 3.1.1(@opentelemetry/api@1.10.0)
-      '@opentelemetry/sdk-trace': 3.1.1(@opentelemetry/api@1.10.0)
-      '@pnpm/deps.path': 1101.0.11
-      '@pnpm/lockfile.fs': 1100.2.20(@pnpm/logger@1100.0.0)
-      '@pnpm/workspace.projects-reader': 1101.1.9(@pnpm/logger@1100.0.0)
-      '@pnpm/workspace.workspace-manifest-reader': 1100.3.4
-      '@pnpm/workspace.workspace-manifest-writer': 1100.2.13
-      '@tailwindcss/vite': 4.3.5(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.11)(jiti@2.7.0)(typescript@7.1.0-beta)(yaml@2.9.1))
-      '@tauri-apps/api': 2.13.0
-      '@vitejs/plugin-react': 6.3.0(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.11)(jiti@2.7.0)(typescript@7.1.0-beta)(yaml@2.9.1))
-      '@vitest/browser-playwright': 5.1.2(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.11)(jiti@2.7.0)(typescript@7.1.0-beta)(yaml@2.9.1))(playwright@1.65.1)(vitest@5.1.2)
-      class-variance-authority: 0.7.1
-      clsx: 2.1.1
-      dejavu-fonts-ttf: 2.37.3
-      effect: 4.2.1
-      lucide-react: 1.83.0(@types/react@19.3.3)(react@19.3.1)
-      playwright: 1.65.1
-      radix-ui: 1.8.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react: 19.3.1
-      tailwind-merge: 3.7.1
-      tailwindcss: 4.3.5
-      tw-animate-css: 1.5.0
-      vite-plus: 1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(typescript@7.1.0-beta)(yaml@2.9.1)
 
   '@r_masseater/mdlct@0.25.1(b5d6ece806c953068079c22553273db2)':
     dependencies:
@@ -7773,7 +7624,7 @@ snapshots:
     optionalDependencies:
       minimatch: 11.0.17
 
-  '@r_masseater/react-ui@0.6.3(@fontsource-variable/roboto-flex@5.3.2)(@vitest/browser-playwright@5.1.2)(class-variance-authority@0.7.1)(clsx@2.1.1)(dejavu-fonts-ttf@2.37.3)(effect@4.2.1)(playwright@1.65.1)(radix-ui@1.8.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(tailwind-merge@3.7.1)(tailwindcss@4.3.5)(tw-animate-css@1.5.0)(vite-plus@1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(typescript@7.1.0-beta)(yaml@2.9.1))':
+  '@r_masseater/react-ui@0.6.4(@fontsource-variable/roboto-flex@5.3.2)(@vitest/browser-playwright@5.1.2)(class-variance-authority@0.7.1)(clsx@2.1.1)(dejavu-fonts-ttf@2.37.3)(effect@4.2.1)(playwright@1.65.1)(radix-ui@1.8.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(tailwind-merge@3.7.1)(tailwindcss@4.3.5)(tw-animate-css@1.5.0)(vite-plus@1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(typescript@7.1.0-beta)(yaml@2.9.1))':
     dependencies:
       class-variance-authority: 0.7.1
       clsx: 2.1.1
@@ -8678,31 +8529,6 @@ snapshots:
       '@types/react-dom': 19.3.0(@types/react@19.3.3)
 
   '@radix-ui/rect@1.1.3': {}
-
-  '@redis/bloom@6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))':
-    dependencies:
-      '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
-    optional: true
-
-  '@redis/client@6.4.0(@opentelemetry/api@1.10.0)':
-    optionalDependencies:
-      '@opentelemetry/api': 1.10.0
-    optional: true
-
-  '@redis/json@6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))':
-    dependencies:
-      '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
-    optional: true
-
-  '@redis/search@6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))':
-    dependencies:
-      '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
-    optional: true
-
-  '@redis/time-series@6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))':
-    dependencies:
-      '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
-    optional: true
 
   '@rolldown/binding-android-arm-eabi@1.5.1':
     optional: true
@@ -11725,18 +11551,6 @@ snapshots:
       js-yaml: 4.3.3
       strip-bom: 5.0.0
 
-  redis@6.4.0(@opentelemetry/api@1.10.0):
-    dependencies:
-      '@redis/bloom': 6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))
-      '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
-      '@redis/json': 6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))
-      '@redis/search': 6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))
-      '@redis/time-series': 6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))
-    transitivePeerDependencies:
-      - '@node-rs/xxhash'
-      - '@opentelemetry/api'
-    optional: true
-
   reflect.getprototypeof@1.0.10:
     dependencies:
       call-bind: 1.0.9
@@ -12447,9 +12261,6 @@ snapshots:
       which-boxed-primitive: 1.1.1
 
   undici-types@8.9.0: {}
-
-  undici@8.14.0:
-    optional: true
 
   unicorn-magic@0.3.0: {}
 

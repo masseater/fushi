@@ -14,7 +14,7 @@
   },
   "devDependencies": {
     "@effect/tsgo": "catalog:stack",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/desktop-shell": "catalog:",
     "@r_masseater/msch": "catalog:",
     "@types/node": "catalog:",
     "effect": "catalog:stack",
