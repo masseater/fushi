@@ -3,7 +3,7 @@ import {
   tauriAppTasks,
   tauriCargoTest,
   tauriReleaseTasks,
-} from "@r_masseater/masseater-utils/desktop-shell/vite";
+} from "@r_masseater/desktop-shell/vite";
 import { cargoInputs } from "@r_masseater/msch/cargo-inputs";
 import { Option } from "effect";
 import { defineConfig } from "vite-plus";

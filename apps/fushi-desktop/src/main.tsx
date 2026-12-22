@@ -1,5 +1,5 @@
 import { RegistryProvider } from "@effect/atom-react";
-import { startScreenTelemetry } from "@r_masseater/masseater-utils/desktop-shell/telemetry";
+import { startScreenTelemetry } from "@r_masseater/desktop-shell/telemetry";
 import { followColorScheme } from "@r_masseater/react-ui/color-scheme";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
