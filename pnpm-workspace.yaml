@@ -50,8 +50,8 @@ catalogs:
     "@effect/atom-react": 4.2.1
     "@effect/tsgo": 0.78.0
     effect: 4.2.1
-    fallow: 3.51.0
-    fallow-type-aware: 3.51.0
+    fallow: 3.59.0
+    fallow-type-aware: 3.59.0
     tailwindcss: 4.3.5
     tsrs: 7.1.0-beta.tsrs7
     typescript: 7.1.0-beta
@@ -96,7 +96,6 @@ minimumReleaseAgeExclude:
   - "@r_masseater/*"
   - effect
   - "@effect/*"
-  - "@alchemy.run/*"
   - vite-plus
   - oxlint
   - oxlint-tsgolint
