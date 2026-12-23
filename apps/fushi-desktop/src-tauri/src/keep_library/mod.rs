@@ -15,7 +15,6 @@ fn data_dir(app: &AppHandle) -> Answer<PathBuf> {
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn load_library(app: AppHandle) -> Answer<Option<String>> {
     let path = data_dir(&app)?.join(FILE);
     if !path.exists() {
@@ -25,7 +24,6 @@ pub async fn load_library(app: AppHandle) -> Answer<Option<String>> {
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn save_library(app: AppHandle, json: String) -> Answer<()> {
     let dir = data_dir(&app)?;
     let pending = dir.join(PENDING);

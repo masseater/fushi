@@ -8,7 +8,6 @@ use crate::Answer;
 const EXTENSIONS: [&str; 1] = ["json"];
 
 #[tauri::command]
-#[specta::specta]
 pub async fn export_preset(app: AppHandle, name: String, json: String) -> Answer<bool> {
     let chosen = app
         .dialog()

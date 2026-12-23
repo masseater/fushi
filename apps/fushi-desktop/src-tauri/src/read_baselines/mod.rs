@@ -25,7 +25,6 @@ fn is_name(name: &str) -> bool {
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn list_baselines() -> Answer<Vec<String>> {
     let Some(dir) = table_dir().filter(|dir| dir.is_dir()) else {
         return Ok(Vec::new());
@@ -48,7 +47,6 @@ pub async fn list_baselines() -> Answer<Vec<String>> {
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn read_baseline(name: String) -> Answer<String> {
     if !is_name(&name) {
         return Err(Failure {
