@@ -1,4 +1,3 @@
-import type { Place } from "@r_masseater/fumx/presets";
 import { Option, pipe } from "effect";
 import type { ReactNode } from "react";
 
@@ -8,10 +7,12 @@ import type { Song } from "#/library/index.ts";
 import { useSongView } from "#/song/index.ts";
 import { Clip } from "#/ui/index.ts";
 
+import type { Candidate } from "./candidates.ts";
+
 export const EvidenceClip = ({
   song,
   place,
-}: Readonly<{ song: Song; place: Place }>): ReactNode => {
+}: Readonly<{ song: Song; place: Candidate["evidence"][number] }>): ReactNode => {
   const view = Option.flatten(readyValue(useSongView(song.fumx)));
   const snippet = pipe(
     view,

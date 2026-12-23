@@ -1,4 +1,3 @@
-import type { Subject } from "@r_masseater/fumx/presets";
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 import { SecureRandom } from "effect/crypto";
 import { Atom, AtomRegistry } from "effect/reactivity";
@@ -43,7 +42,7 @@ export const chosenAim = ({
 export type Decision = Readonly<{
   style: string;
   habit: string;
-  subject: Subject;
+  subject: Judgment["subject"];
   category: string;
   aims: readonly Aim[];
   after: Route;

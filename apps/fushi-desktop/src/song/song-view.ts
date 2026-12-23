@@ -1,15 +1,18 @@
-import { TICKS_PER_WHOLE, readSong } from "@r_masseater/fumx";
-import type { Song as ParsedSong } from "@r_masseater/fumx";
-import { soundingsOf } from "@r_masseater/fumx/analysis";
-import type { Sounding } from "@r_masseater/fumx/analysis";
+import { readSong, soundingsOf, ticksPerWhole } from "@r_masseater/fumx/song";
 import { Array as Arr, Effect, Number as Num, Option, Order, Record as Rec, pipe } from "effect";
 
 import type { Snippet } from "#/lib/index.ts";
 
+type Read = Effect.Success<ReturnType<typeof readSong>>;
+
+type ParsedSong = Extract<Read, { status: "valid" }>["song"];
+
+type Sounding = ReturnType<typeof soundingsOf>[number];
+
 /** @hime5 fushi-desktop.song-view.quarters-per-whole */
 const QUARTERS_PER_WHOLE = 4;
 /** @hime5 fushi-desktop.song-view.quarter */
-const QUARTER = TICKS_PER_WHOLE / QUARTERS_PER_WHOLE;
+const QUARTER = ticksPerWhole() / QUARTERS_PER_WHOLE;
 /** @hime5 fushi-desktop.song-view.before */
 const BEFORE = 1;
 /** @hime5 fushi-desktop.song-view.default-bpm */
@@ -38,7 +41,7 @@ export type SongView = Readonly<{
 const endOf = (song: ParsedSong): number =>
   pipe(
     Arr.last(song.bars),
-    Option.match({ onNone: () => TICKS_PER_WHOLE, onSome: (bar) => bar.start + bar.length }),
+    Option.match({ onNone: ticksPerWhole, onSome: (bar) => bar.start + bar.length }),
   );
 
 const sectionsOf = (song: ParsedSong, end: number): readonly Section[] =>
@@ -124,8 +127,6 @@ const snippetOf =
       ),
     };
   };
-
-type Read = Effect.Success<ReturnType<typeof readSong>>;
 
 const songIn = (source: Read): Option.Option<ParsedSong> => {
   if (source.status === "valid") {

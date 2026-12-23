@@ -1,5 +1,4 @@
-import { StyleRulesSchema } from "@r_masseater/fumx/presets";
-import type { HabitKind, HabitRule, StyleRules } from "@r_masseater/fumx/presets";
+import { styleRulesSchema } from "@r_masseater/fumx-rules/habits";
 import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
 
 import { savePresetText } from "#/api/index.ts";
@@ -7,7 +6,11 @@ import type { Verdict } from "#/config/index.ts";
 import { runtime } from "#/lib/index.ts";
 import type { Judgment, Library, Style } from "#/library/index.ts";
 
-const KINDS: Readonly<Record<Verdict, Option.Option<HabitKind>>> = {
+type StyleRules = ReturnType<typeof styleRulesSchema>["Type"];
+
+type HabitRule = StyleRules["habits"][number];
+
+const KINDS: Readonly<Record<Verdict, Option.Option<HabitRule["kind"]>>> = {
   keep: Option.some("keep"),
   fix: Option.some("fix"),
   suggest: Option.some("suggest"),
@@ -46,7 +49,7 @@ const rulesOf =
     ),
   });
 
-const encode = Schema.encodeEffect(Schema.fromJsonString(StyleRulesSchema));
+const encode = Schema.encodeEffect(Schema.fromJsonString(styleRulesSchema()));
 
 /** @hime5 fushi-desktop.preset.exported */
 export type Exported = Readonly<{ library: Library; style: Style }>;

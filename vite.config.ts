@@ -1,26 +1,20 @@
-import { repositoryConfig } from "@r_masseater/msch/config";
-import { defineConfig } from "vite-plus";
+import { defineConfig } from "@r_masseater/msch";
 
 export default defineConfig({
-  ...(await repositoryConfig({
-    root: import.meta.dirname,
-    usage: { endpoint: "https://telemetry.masseater.dev" },
-    fallow: {
-      production: true,
-      ignoreDependencies: ["@effect/language-service"],
-      framework: [
-        {
-          name: "tauri",
-          enablers: ["@tauri-apps/cli"],
-          configPatterns: ["src-tauri/tauri.conf.json"],
-          toolingDependencies: ["@tauri-apps/cli"],
-        },
-      ],
-      rules: { "coverage-gaps": "off" },
-      typeAware: { apiEntryPoints: ["vite.config.ts"] },
-    },
-    run: { remoteCache: "https://task-cache.masseater.dev/projects/fushi" },
-  })),
+  msch: { usage: { endpoint: "https://telemetry.masseater.dev" } },
+  fallow: {
+    production: true,
+    framework: [
+      {
+        name: "tauri",
+        enablers: ["@tauri-apps/cli"],
+        configPatterns: ["src-tauri/tauri.conf.json"],
+        toolingDependencies: ["@tauri-apps/cli"],
+      },
+    ],
+    rules: { "coverage-gaps": "off" },
+  },
+  run: { cache: { remote: { url: "https://task-cache.masseater.dev/projects" } } },
   skills: {
     "artouc/stop-describe-ui": {
       commit: "251a859f6e40645030e1ae69fa4b501c851eac9c",
@@ -48,5 +42,4 @@ export default defineConfig({
       skills: ["shadcn"],
     },
   },
-  msch: {},
 });
