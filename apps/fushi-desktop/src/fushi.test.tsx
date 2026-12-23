@@ -1,6 +1,6 @@
 import { RegistryProvider } from "@effect/atom-react";
 import { describe, expect, it } from "@effect/vitest";
-import { StyleRulesSchema } from "@r_masseater/fumx/presets";
+import { styleRulesSchema } from "@r_masseater/fumx-rules/habits";
 import { mockIPC } from "@tauri-apps/api/mocks";
 import { Effect, Option, Schema, Record as Rec, pipe, Array as Arr } from "effect";
 import type { Scope } from "effect";
@@ -123,7 +123,7 @@ const TRANSITION = { context: "I V I", next: "bVII" } as const;
 /** @hime5 fushi-desktop.fushi-test.habit */
 const HABIT = `${TRANSITION.context} → ${TRANSITION.next}`;
 
-const decodeRules = Schema.decodeEffect(Schema.fromJsonString(StyleRulesSchema));
+const decodeRules = Schema.decodeEffect(Schema.fromJsonString(styleRulesSchema()));
 
 const act = (step: () => Promise<unknown>): Effect.Effect<unknown> => Effect.promise(step);
 

@@ -1,4 +1,4 @@
-import { SubjectSchema } from "@r_masseater/fumx/presets";
+import { subjectSchema } from "@r_masseater/fumx-rules/habits";
 import { Array as Arr, Schema, pipe } from "effect";
 import type { Option } from "effect";
 
@@ -42,7 +42,7 @@ export type Aim = typeof AimSchema.Type;
 const JudgmentSchema = Schema.Struct({
   style: Schema.String,
   habit: Schema.String,
-  subject: SubjectSchema,
+  subject: subjectSchema(),
   verdict: Schema.Literals(VERDICTS),
   aim: Schema.optionalKey(Schema.String),
   reason: Schema.optionalKey(Schema.String),

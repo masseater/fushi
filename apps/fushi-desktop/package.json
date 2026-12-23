@@ -18,6 +18,7 @@
     "@opentelemetry/sdk-trace": "catalog:",
     "@r_masseater/desktop-shell": "catalog:",
     "@r_masseater/fumx": "catalog:",
+    "@r_masseater/fumx-rules": "catalog:",
     "@r_masseater/react-ui": "catalog:",
     "@tauri-apps/api": "catalog:",
     "class-variance-authority": "catalog:",
