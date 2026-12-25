@@ -16,6 +16,7 @@ tauri = { version = "=2.13.1", features = ["test"] }
 
 [dependencies]
 desktop-shell = { path = "../../../node_modules/.pnpm-config/@r_masseater/desktop-shell/native/desktop-shell" }
+mimalloc = "=3.7.3"
 serde = { version = "=1.0.230", features = ["derive"] }
 specta = { version = "=2.0.0-rc.29", features = ["derive"] }
 specta-typescript = "=0.0.16"
@@ -23,11 +24,5 @@ tauri = { version = "=2.13.1", features = [] }
 tauri-plugin-dialog = "=2.9.0"
 tauri-specta = { version = "=2.0.0-rc.30", features = ["derive", "typescript"] }
 
-[lints.rust]
-unsafe_code = "forbid"
-
-[lints.clippy]
-pedantic = { level = "deny", priority = -1 }
-nursery = { level = "deny", priority = -1 }
-missing_errors_doc = "allow"
-missing_panics_doc = "allow"
+[lints]
+workspace = true
