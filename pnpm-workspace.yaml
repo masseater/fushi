@@ -33,7 +33,7 @@ catalog:
   "@effect/vitest": 4.2.2
   "@types/node": 26.6.12
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
-  lucide-react: 1.94.0
+  lucide-react: 1.95.0
   oxlint-tsgolint: 7.1.2000
   react: 19.3.1
   react-dom: 19.3.1
