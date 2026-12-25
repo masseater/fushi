@@ -24,11 +24,11 @@ catalog:
   "@opentelemetry/exporter-logs-otlp-http": 0.303.0
   "@opentelemetry/browser-sdk": 0.11.0
   "@opentelemetry/browser-instrumentation": 0.15.0
-  "@r_masseater/fumx": 0.17.0
-  "@r_masseater/fumx-rules": 0.2.0
-  "@r_masseater/desktop-shell": &desktop-shell 0.14.4
-  "@r_masseater/msch": 0.201.3
-  "@r_masseater/react-ui": 0.8.0
+  "@r_masseater/fumx": 0.17.4
+  "@r_masseater/fumx-rules": 0.2.4
+  "@r_masseater/desktop-shell": &desktop-shell 0.14.6
+  "@r_masseater/msch": 0.203.0
+  "@r_masseater/react-ui": 0.8.1
   "@fontsource-variable/roboto-flex": 5.3.2
   "@effect/vitest": 4.2.2
   "@types/node": 26.6.12
