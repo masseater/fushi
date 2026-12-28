@@ -1,1 +1,2 @@
-export { ExportButton } from "./export-button.tsx";
+/** @stability experimental */
+export { ExportButton } from "./export-button.ts";

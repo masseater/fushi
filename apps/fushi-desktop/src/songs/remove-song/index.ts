@@ -1,1 +1,2 @@
-export { RemoveSongButton } from "./remove-song-button.tsx";
+/** @stability experimental */
+export { RemoveButton } from "./remove-button.ts";

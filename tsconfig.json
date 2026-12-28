@@ -28,7 +28,7 @@
       {
         "name": "@effect/language-service",
         "diagnostics": false,
-        "allowedExperimentalApis": [],
+        "allowedExperimentalApis": ["effect/ui"],
         "allowedUnstableApis": [
           "@effect/atom-react",
           "@effect/platform-node-shared",
@@ -52,7 +52,8 @@
           "effect/reactivity",
           "effect/rpc",
           "effect/socket",
-          "effect/sql"
+          "effect/sql",
+          "effect/ui"
         ]
       }
     ]

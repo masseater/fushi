@@ -1,1 +1,2 @@
-export { CategoryPage } from "./category-page.tsx";
+/** @stability experimental */
+export { CategoryPage } from "./category-page.ts";

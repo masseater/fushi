@@ -1,5 +1,13 @@
+/** @stability experimental */
+export { ListBaselines, listingBaselines } from "./baselines.ts";
+export { LibraryFailureSchema } from "./library-failure.ts";
+export type { LibraryFailure } from "./library-failure.ts";
 export {
+  AimSchema,
   BACH,
+  LibrarySchema,
+  SongSchema,
+  StyleSchema,
   aimsOf,
   countsOf,
   judgmentOf,
@@ -14,6 +22,5 @@ export {
   withoutSong,
 } from "./library.ts";
 export type { Aim, Change, Judgment, Library, Song, Style } from "./library.ts";
-/** @internal */
-export { changed, libraryAtom } from "./store.ts";
-export { useBaselines, useChange, useLibrary } from "./store.ts";
+/** @stability experimental */
+export { LoadLibrary, changed, loadingLibrary } from "./store.ts";

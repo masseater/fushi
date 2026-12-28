@@ -1,10 +1,21 @@
-import { Array as Arr, pipe } from "effect";
+import { Array as Arr, Schema, pipe } from "effect";
 
 /** @hime5 fushi-desktop.play.snippet-note */
-export type SnippetNote = Readonly<{ start: number; length: number; midi: number }>;
+const SnippetNoteSchema = Schema.Struct({
+  start: Schema.Finite,
+  length: Schema.Finite,
+  midi: Schema.Finite,
+});
+
+export type SnippetNote = typeof SnippetNoteSchema.Type;
 
 /** @hime5 fushi-desktop.play.snippet */
-export type Snippet = Readonly<{ notes: readonly SnippetNote[]; bpm: number }>;
+export const SnippetSchema = Schema.Struct({
+  notes: Schema.Array(SnippetNoteSchema),
+  bpm: Schema.Finite,
+});
+
+export type Snippet = typeof SnippetSchema.Type;
 
 /** @hime5 fushi-desktop.play.playing */
 export type Playing = Readonly<{ fraction: () => number; stop: () => void }>;

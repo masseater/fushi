@@ -1,5 +1,14 @@
 import { readSong, soundingsOf, ticksPerWhole } from "@r_masseater/fumx/song";
-import { Array as Arr, Effect, Number as Num, Option, Order, Record as Rec, pipe } from "effect";
+import {
+  Array as Arr,
+  Effect,
+  Number as Num,
+  Option,
+  Order,
+  Record as Rec,
+  Schema,
+  pipe,
+} from "effect";
 
 import type { Snippet } from "#/lib/index.ts";
 
@@ -21,22 +30,40 @@ const DEFAULT_BPM = 120;
 const FIRST_TICK = 0;
 
 /** @hime5 fushi-desktop.song-view.section */
-export type Section = Readonly<{ name: string; at: number }>;
+const SectionSchema = Schema.Struct({ name: Schema.String, at: Schema.Finite });
+
+export type Section = typeof SectionSchema.Type;
 
 /** @hime5 fushi-desktop.song-view.span */
-export type Span = readonly [number, number];
+const SpanSchema = Schema.Tuple([Schema.Finite, Schema.Finite]);
+
+type Span = typeof SpanSchema.Type;
 
 /** @hime5 fushi-desktop.song-view.lane */
-export type Lane = Readonly<{ track: string; spans: readonly Span[] }>;
+const LaneSchema = Schema.Struct({ track: Schema.String, spans: Schema.Array(SpanSchema) });
+
+export type Lane = typeof LaneSchema.Type;
+
+/** @hime5 fushi-desktop.song-view.bar */
+const BarSchema = Schema.Struct({ index: Schema.Finite, bpm: Schema.Finite });
+
+/** @hime5 fushi-desktop.song-view.sounded */
+const SoundedSchema = Schema.Struct({
+  bar: Schema.Finite,
+  start: Schema.Finite,
+  end: Schema.Finite,
+  midi: Schema.Finite,
+});
 
 /** @hime5 fushi-desktop.song-view.song-view */
-export type SongView = Readonly<{
-  bars: number;
-  bpm: number;
-  sections: readonly Section[];
-  lanes: readonly Lane[];
-  snippet: (bar: number) => Snippet;
-}>;
+export const SongViewSchema = Schema.Struct({
+  bars: Schema.Array(BarSchema),
+  sections: Schema.Array(SectionSchema),
+  lanes: Schema.Array(LaneSchema),
+  notes: Schema.Array(SoundedSchema),
+});
+
+export type SongView = typeof SongViewSchema.Type;
 
 const endOf = (song: ParsedSong): number =>
   pipe(
@@ -91,38 +118,39 @@ const lanesOf = (soundings: readonly Sounding[], end: number): readonly Lane[] =
     })),
   );
 
-const bpmAt =
-  (song: ParsedSong) =>
-  (bar: number): number =>
-    pipe(
-      song.bars,
-      Arr.findFirst((each) => each.index === bar),
-      Option.match({ onNone: () => DEFAULT_BPM, onSome: (each) => each.tempo.bpm }),
-    );
+const bpmAt = (bars: SongView["bars"], bar: number): number =>
+  pipe(
+    bars,
+    Arr.findFirst((each) => each.index === bar),
+    Option.match({ onNone: () => DEFAULT_BPM, onSome: (each) => each.bpm }),
+  );
 
-const snippetOf =
-  (song: ParsedSong, soundings: readonly Sounding[]) =>
-  (bar: number): Snippet => {
+export const bpmOf = ({ bars }: SongView): number =>
+  pipe(Arr.head(bars), Option.match({ onNone: () => DEFAULT_BPM, onSome: (bar) => bar.bpm }));
+
+export const snippetAt =
+  (bar: number) =>
+  ({ bars, notes }: SongView): Snippet => {
     const inRange = pipe(
-      soundings,
-      Arr.filter((sounding) => Num.between(sounding.bar, { minimum: bar - BEFORE, maximum: bar })),
+      notes,
+      Arr.filter((note) => Num.between(note.bar, { minimum: bar - BEFORE, maximum: bar })),
     );
     const from = pipe(
       inRange,
-      Arr.map((sounding) => sounding.start),
+      Arr.map((note) => note.start),
       Arr.match({
         onEmpty: () => FIRST_TICK,
         onNonEmpty: Arr.min(Num.Order),
       }),
     );
     return {
-      bpm: bpmAt(song)(bar),
+      bpm: bpmAt(bars, bar),
       notes: pipe(
         inRange,
-        Arr.map((sounding) => ({
-          start: (sounding.start - from) / QUARTER,
-          length: (sounding.end - sounding.start) / QUARTER,
-          midi: sounding.midi,
+        Arr.map((note) => ({
+          start: (note.start - from) / QUARTER,
+          length: (note.end - note.start) / QUARTER,
+          midi: note.midi,
         })),
       ),
     };
@@ -148,13 +176,15 @@ export const viewOf = (song: ParsedSong): SongView => {
   const soundings = soundingsOf(song);
   const end = endOf(song);
   return {
-    bars: song.bars.length,
-    bpm: pipe(
-      Arr.head(song.bars),
-      Option.match({ onNone: () => DEFAULT_BPM, onSome: (bar) => bar.tempo.bpm }),
+    bars: pipe(
+      song.bars,
+      Arr.map((bar) => ({ index: bar.index, bpm: bar.tempo.bpm })),
     ),
     sections: sectionsOf(song, end),
     lanes: lanesOf(soundings, end),
-    snippet: snippetOf(song, soundings),
+    notes: pipe(
+      soundings,
+      Arr.map((note) => ({ bar: note.bar, start: note.start, end: note.end, midi: note.midi })),
+    ),
   };
 };

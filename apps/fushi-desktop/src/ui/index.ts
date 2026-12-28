@@ -1,8 +1,11 @@
-export { Clip } from "./clip.tsx";
-export { Fact } from "./fact.tsx";
-export { Failure } from "./failure.tsx";
-export { NavHeading } from "./nav-heading.tsx";
-export { NavLink } from "./nav-link.tsx";
-export { Subtitle } from "./subtitle.tsx";
-export { Title } from "./title.tsx";
-export { VerdictChip } from "./verdict-chip.tsx";
+/** @stability experimental */
+export { Icon } from "./icon.ts";
+/** @stability experimental */
+export { NavHeading, NavLink, TabLink } from "./nav.ts";
+/** @stability experimental */
+export { PlayButton } from "./play-button.ts";
+/** @stability experimental */
+export { Roll } from "./roll.ts";
+/** @stability experimental */
+export { Fact, Failure, Subtitle, Title, VerdictChip } from "./text.ts";
+export { STATELESS, UNCHANGING } from "./stateless.ts";

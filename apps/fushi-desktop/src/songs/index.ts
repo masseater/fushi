@@ -1,2 +1,4 @@
-export { SongsNav } from "./songs-nav.tsx";
-export { SongsPage } from "./songs-page.tsx";
+/** @stability experimental */
+export { SongsNav } from "./song-list.ts";
+/** @stability experimental */
+export { SongsPage } from "./songs-page.ts";

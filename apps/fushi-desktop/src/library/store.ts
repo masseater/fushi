@@ -1,11 +1,10 @@
-import { useAtomSet, useAtomValue } from "@effect/atom-react";
 import { Effect, Option, Schema } from "effect";
-import { AsyncResult, AtomRegistry } from "effect/reactivity";
+import { Query } from "effect/ui";
 
-import { fetchBaselines, fetchLibraryText, saveLibraryText } from "#/api/index.ts";
-import { loadedOf, runtime } from "#/lib/index.ts";
-import type { Loaded } from "#/lib/index.ts";
+import { fetchLibraryText, saveLibraryText } from "#/api/index.ts";
 
+import { LibraryFailureSchema, unreadable } from "./library-failure.ts";
+import type { LibraryFailure } from "./library-failure.ts";
 import { EMPTY_LIBRARY, LibrarySchema } from "./library.ts";
 import type { Change, Library } from "./library.ts";
 
@@ -17,41 +16,32 @@ const decode = Schema.decodeEffect(LibraryJson);
 const encode = Schema.encodeEffect(LibraryJson);
 
 /** @hime5 fushi-desktop.store.fetch-library */
-const fetchLibrary = fetchLibraryText.pipe(
+const fetchLibrary: Effect.Effect<Library, LibraryFailure> = fetchLibraryText.pipe(
   Effect.flatMap(
     Option.match({
       onNone: () => Effect.succeed(EMPTY_LIBRARY),
-      onSome: (text) => decode(text),
+      onSome: (text) => decode(text).pipe(Effect.mapError(unreadable)),
     }),
   ),
 );
 
+export const changed = (change: Change): Effect.Effect<void, LibraryFailure> =>
+  fetchLibrary.pipe(
+    Effect.flatMap((library) => encode(change(library)).pipe(Effect.mapError(unreadable))),
+    Effect.flatMap(saveLibraryText),
+    Effect.tapError(Effect.logError),
+    Effect.uninterruptible,
+  );
+
+/** @stability experimental */
+export class LoadLibrary extends Query.Service<LoadLibrary>()("fushi/LoadLibrary", {
+  success: LibrarySchema,
+  error: LibraryFailureSchema,
+  staleTime: "Infinity",
+}) {}
+
 /**
- * @hime5 fushi-desktop.store.library-atom
- * @internal
+ * @hime5 fushi-desktop.store.loading-library
+ * @stability experimental
  */
-export const libraryAtom = runtime.atom(fetchLibrary);
-
-/** @hime5 fushi-desktop.store.baselines-atom */
-const baselinesAtom = runtime.atom(fetchBaselines);
-
-/** @internal */
-export const changed = Effect.fnUntraced(function* changed(change: Change) {
-  const library = yield* fetchLibrary;
-  yield* encode(change(library)).pipe(Effect.flatMap(saveLibraryText));
-  const registry = yield* AtomRegistry.AtomRegistry;
-  registry.refresh(libraryAtom);
-});
-
-/** @hime5 fushi-desktop.store.change-atom */
-const changeAtom = runtime.fn(changed);
-
-export const useLibrary = (): Loaded<Library> => {
-  const result = useAtomValue(libraryAtom);
-  return loadedOf(result);
-};
-
-export const useBaselines = (): readonly string[] =>
-  AsyncResult.getOrElse(useAtomValue(baselinesAtom), () => []);
-
-export const useChange = (): ((change: Change) => void) => useAtomSet(changeAtom);
+export const loadingLibrary = LoadLibrary.toLayer(() => fetchLibrary);
