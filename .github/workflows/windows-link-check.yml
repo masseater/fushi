@@ -1,0 +1,26 @@
+name: windows-link-check
+
+on:
+  push:
+    branches: [claude/windows-link-check]
+
+permissions: {}
+
+jobs:
+  link:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: masseater/ecosystems/.github/shared-actions/setup@c5575a651f42958103a80f01b224b2ae95cadcbf
+        with:
+          cache: "false"
+          toolchain: native
+      - run: vp run -r release:windows
