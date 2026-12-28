@@ -5,6 +5,7 @@ import {
   mixHabitsOf,
   styleSongFromText,
   styleTableSchema,
+  subjectSchema,
 } from "@r_masseater/fumx-rules/habits";
 import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
 
@@ -12,7 +13,7 @@ import { fetchBaselineText } from "#/api/index.ts";
 import type { CommandFailed } from "#/api/index.ts";
 import { AUTOMATION, HARMONY, MIX } from "#/config/index.ts";
 import { BACH } from "#/library/index.ts";
-import type { Judgment, Song } from "#/library/index.ts";
+import type { Song } from "#/library/index.ts";
 
 type Habit = ReturnType<typeof habitsOf>[number];
 
@@ -22,25 +23,42 @@ type StyleSong = Effect.Success<ReturnType<typeof styleSongFromText>>;
 
 type StyleTable = ReturnType<typeof styleTableSchema>["Type"];
 
+/** @hime5 fushi-desktop.candidates.place */
+export const PlaceSchema = Schema.Struct({
+  song: Schema.String,
+  bar: Schema.Finite,
+  line: Schema.Finite,
+  column: Schema.Finite,
+});
+
 /** @hime5 fushi-desktop.candidates.shares */
-export type Shares = Readonly<{ share: number; baselineShare: number }>;
+const SharesSchema = Schema.Struct({ share: Schema.Finite, baselineShare: Schema.Finite });
+
+export type Shares = typeof SharesSchema.Type;
 
 /** @hime5 fushi-desktop.candidates.candidate */
-export type Candidate = Readonly<{
-  key: string;
-  category: string;
-  subject: Judgment["subject"];
-  songs: number;
-  count: number;
-  evidence: Habit["evidence"];
-  shares: Option.Option<Shares>;
-}>;
+const CandidateSchema = Schema.Struct({
+  key: Schema.String,
+  category: Schema.String,
+  subject: subjectSchema(),
+  songs: Schema.Finite,
+  count: Schema.Finite,
+  evidence: Schema.Array(PlaceSchema),
+  shares: Schema.Option(SharesSchema),
+});
+
+export type Candidate = typeof CandidateSchema.Type;
 
 /** @hime5 fushi-desktop.candidates.found */
-export type Found = Readonly<{ baseline: string; list: readonly Candidate[] }>;
+export const FoundSchema = Schema.Struct({
+  baseline: Schema.String,
+  list: Schema.Array(CandidateSchema),
+});
+
+export type Found = typeof FoundSchema.Type;
 
 /** @hime5 fushi-desktop.candidates.find-failure */
-export type FindFailure =
+type FindFailure =
   | CommandFailed
   | Schema.SchemaError
   | Effect.Error<ReturnType<typeof styleSongFromText>>;
@@ -85,7 +103,7 @@ const mixCandidate = (found: MixHabitFound): Candidate => ({
 });
 
 /** @hime5 fushi-desktop.candidates.sources */
-export type Sources = Readonly<{ baseline: string; songs: readonly Song[] }>;
+type Sources = Readonly<{ baseline: string; songs: readonly Song[] }>;
 
 const listOf = (table: StyleTable, read: readonly StyleSong[]): readonly Candidate[] => [
   ...pipe(

@@ -8,7 +8,7 @@ import { VERDICT, VERDICTS } from "#/config/index.ts";
 export const BACH = "bach";
 
 /** @hime5 fushi-desktop.library.style-schema */
-const StyleSchema = Schema.Struct({
+export const StyleSchema = Schema.Struct({
   id: Schema.String,
   name: Schema.String,
   baseline: Schema.String,
@@ -17,7 +17,7 @@ const StyleSchema = Schema.Struct({
 export type Style = typeof StyleSchema.Type;
 
 /** @hime5 fushi-desktop.library.song-schema */
-const SongSchema = Schema.Struct({
+export const SongSchema = Schema.Struct({
   id: Schema.String,
   style: Schema.String,
   name: Schema.String,
@@ -29,7 +29,7 @@ const SongSchema = Schema.Struct({
 export type Song = typeof SongSchema.Type;
 
 /** @hime5 fushi-desktop.library.aim-schema */
-const AimSchema = Schema.Struct({
+export const AimSchema = Schema.Struct({
   id: Schema.String,
   style: Schema.String,
   category: Schema.String,

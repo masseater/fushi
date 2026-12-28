@@ -4,8 +4,8 @@ import {
   tauriCargoTest,
   tauriReleaseTasks,
 } from "@r_masseater/desktop-shell/vite";
+import { browserTest } from "@r_masseater/msch/browser-test";
 import { cargoInputs } from "@r_masseater/msch/cargo-inputs";
-import { Option } from "effect";
 import { defineConfig } from "vite-plus";
 
 /** @hime5 fushi-desktop.vite-config.crate */
@@ -22,7 +22,8 @@ export default defineConfig({
       },
     },
   },
-  ...tauriAppConfig({ devPort: 1470, viewport: Option.some({ width: 1280, height: 820 }) }),
+  ...tauriAppConfig({ devPort: 1470 }),
+  ...browserTest({ width: 1280, height: 820 }),
   run: {
     tasks: {
       ...tauriAppTasks(),

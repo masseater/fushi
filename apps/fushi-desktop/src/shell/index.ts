@@ -1,1 +1,2 @@
-export { App } from "./app.tsx";
+/** @stability experimental */
+export { App } from "./app.ts";

@@ -1,9 +1,14 @@
+import { Array as Arr, Schema } from "effect";
+import type { Option } from "effect";
+
 /** @hime5 fushi-desktop.categories.category */
-export type Category = Readonly<{
-  id: string;
-  name: string;
-  views: readonly string[];
-}>;
+export const CategorySchema = Schema.Struct({
+  id: Schema.String,
+  name: Schema.String,
+  views: Schema.Array(Schema.String),
+});
+
+export type Category = typeof CategorySchema.Type;
 
 /** @hime5 fushi-desktop.categories.harmony */
 export const HARMONY = "harmony";
@@ -28,3 +33,6 @@ export const CATEGORIES: readonly Category[] = [
   { id: MIX, name: "ミックス", views: ["定位", "音量バランス", "サイドチェイン"] },
   { id: "sound", name: "音色", views: ["楽器", "エフェクト"] },
 ];
+
+export const categoryOf = (id: string): Option.Option<Category> =>
+  Arr.findFirst(CATEGORIES, (category) => category.id === id);

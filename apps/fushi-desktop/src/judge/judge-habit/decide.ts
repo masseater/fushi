@@ -1,126 +1,83 @@
-import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
-import { SecureRandom } from "effect/crypto";
-import { Atom, AtomRegistry } from "effect/reactivity";
+import { Option, Schema, String as Str, pipe } from "effect";
+import { Command, Component, Router } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import { VERDICT } from "#/config/index.ts";
-import type { Verdict } from "#/config/index.ts";
-import { navigate, runtime } from "#/lib/index.ts";
-import type { Route } from "#/lib/index.ts";
-import { changed, withAim, withJudgment, withoutJudgment } from "#/library/index.ts";
-import type { Aim, Change, Judgment } from "#/library/index.ts";
+import { AppRoute } from "#/lib/index.ts";
+import type { RouteValue } from "#/lib/index.ts";
+import { AimSchema } from "#/library/index.ts";
 
-/** @hime5 fushi-desktop.decide.new-aim */
-export const NEW_AIM = "";
+import { DecideForm, DecideMessage, aimIn } from "./decide-form.ts";
+import { Drafts, DraftsMessage, draftOf } from "./drafts.ts";
+import { VerdictSwitch } from "./fields.ts";
+import { DecisionSchema, JudgeHabit, NEW_AIM, judging } from "./judge-command.ts";
 
-/** @hime5 fushi-desktop.decide.empty */
-const EMPTY = "";
-
-/** @internal */
-export const verdictAtom = Atom.family((_habit: string) =>
-  Atom.make(Option.none<Verdict>()).pipe(Atom.keepAlive),
-);
-
-/** @internal */
-export const aimChoiceAtom = Atom.family((_habit: string) =>
-  Atom.make(Option.none<string>()).pipe(Atom.keepAlive),
-);
-
-/** @internal */
-export const textAtom = Atom.family((_habit: string) => Atom.make(EMPTY).pipe(Atom.keepAlive));
-
-export const chosenAim = ({
-  aims,
-  chosen,
-}: Readonly<{ aims: readonly Aim[]; chosen: Option.Option<string> }>): string =>
-  pipe(
-    chosen,
-    Option.orElse(() => Option.map(Arr.head(aims), (aim) => aim.id)),
-    Option.getOrElse(() => NEW_AIM),
-  );
-
-/** @hime5 fushi-desktop.decide.decision */
-export type Decision = Readonly<{
-  style: string;
-  habit: string;
-  subject: Judgment["subject"];
-  category: string;
-  aims: readonly Aim[];
-  after: Route;
-}>;
-
-const judgedOf = (decision: Decision): Pick<Judgment, "style" | "habit" | "subject"> => ({
-  style: decision.style,
-  habit: decision.habit,
-  subject: decision.subject,
-});
-
-/** @hime5 fushi-desktop.decide.picked */
-type Picked = Readonly<{ decision: Decision; verdict: Verdict; text: string; aim: string }>;
-
-const rejected = ({ decision, verdict, text }: Picked): Effect.Effect<Option.Option<Change>> =>
-  Effect.succeedSome(withJudgment({ ...judgedOf(decision), verdict, reason: text }));
-
-const intoNewAim = Effect.fnUntraced(function* intoNewAim({ decision, verdict, text }: Picked) {
-  if (Str.isEmpty(text)) {
-    return Option.none<Change>();
-  }
-  const random = yield* SecureRandom.SecureRandom;
-  const id = yield* random.uuidV4();
-  const aim = withAim({ id, style: decision.style, category: decision.category, name: text });
-  const judged = withJudgment({ ...judgedOf(decision), verdict, aim: id });
-  return Option.some<Change>((library) => judged(aim(library)));
-});
-
-const intoAim = ({ decision, verdict, aim }: Picked): Effect.Effect<Option.Option<Change>> =>
-  Effect.succeedSome(withJudgment({ ...judgedOf(decision), verdict, aim }));
-
-const changeOf = (
-  picked: Picked,
-): Effect.Effect<Option.Option<Change>, never, SecureRandom.SecureRandom> => {
-  if (picked.verdict === VERDICT.reject) {
-    return rejected(picked);
-  }
-  if (picked.aim === NEW_AIM) {
-    return intoNewAim(picked);
-  }
-  return intoAim(picked);
-};
-
-const pickedIn = Effect.fnUntraced(function* pickedIn(decision: Decision) {
-  const registry = yield* AtomRegistry.AtomRegistry;
-  const text = registry.get(textAtom(decision.habit));
-  const chosen = registry.get(aimChoiceAtom(decision.habit));
-  return Option.map(registry.get(verdictAtom(decision.habit)), (verdict) => ({
-    decision,
-    verdict,
-    text: Str.trim(text),
-    aim: chosenAim({ aims: decision.aims, chosen }),
-  }));
-});
-
-const judged = Effect.fnUntraced(function* judged(decision: Decision) {
-  const picked = yield* pickedIn(decision);
-  if (Option.isNone(picked)) {
-    return;
-  }
-  const change = yield* changeOf(picked.value);
-  if (Option.isNone(change)) {
-    return;
-  }
-  yield* changed(change.value);
-  navigate(decision.after);
-});
-
-/**
- * @hime5 fushi-desktop.decide.judge-atom
- * @internal
- */
-export const judgeAtom = runtime.fn(judged);
-
-/**
- * @hime5 fushi-desktop.decide.undo-atom
- * @internal
- */
-export const undoAtom = runtime.fn((target: Readonly<{ style: string; habit: string }>) =>
-  changed(withoutJudgment(target)),
-);
+/** @stability experimental */
+export const Decide = Html.component({
+  name: "Decide",
+  props: Schema.Struct({
+    style: Schema.String,
+    habit: Schema.String,
+    subject: DecisionSchema.fields.subject,
+    category: Schema.String,
+    aims: Schema.Array(AimSchema),
+    next: Schema.Option(Schema.String),
+  }),
+  model: Schema.Struct({}),
+  message: DecideMessage,
+  reads: { drafts: Drafts },
+})
+  .make({
+    init: () => ({}),
+    update: {
+      PickedVerdict: (step, { verdict }) =>
+        step.send(Drafts, DraftsMessage.PickedVerdict({ habit: step.props.habit, verdict })),
+      ChoseAim: (step, { aim }) =>
+        step.send(Drafts, DraftsMessage.ChoseAim({ habit: step.props.habit, aim })),
+      UpdatedText: (step, { text }) =>
+        step.send(Drafts, DraftsMessage.UpdatedText({ habit: step.props.habit, text })),
+      SubmittedVerdict: (step, { verdict }) => {
+        const { style, habit, subject, category, aims } = step.props;
+        const draft = draftOf(step.reads.drafts, habit);
+        const aim = aimIn(aims, draft);
+        const text = Str.trim(draft.text);
+        if (verdict !== VERDICT.reject && aim === NEW_AIM && Str.isEmpty(text)) {
+          return step.model;
+        }
+        const judge = JudgeHabit.make({ style, habit, subject, category, verdict, aim, text });
+        return step.run(
+          judge.pipe(
+            Command.match({
+              onSuccess: () => DecideMessage.SucceededJudgeHabit(),
+              onFailure: () => DecideMessage.FailedJudgeHabit(),
+            }),
+          ),
+        );
+      },
+      SucceededJudgeHabit: (step) => {
+        const { style, next } = step.props;
+        const after = Option.match(next, {
+          onNone: (): RouteValue => AppRoute.Judge({ params: { style } }),
+          onSome: (habit): RouteValue => AppRoute.Habit({ params: { style, habit } }),
+        });
+        return step.run(Router.push(AppRoute, after).pipe(Command.asNoop));
+      },
+      FailedJudgeHabit: (step) => step.model,
+    },
+    view: (html) => {
+      const { habit, aims } = html.props;
+      const draft = draftOf(html.reads.drafts, habit);
+      return html.div.class("decide").children(
+        VerdictSwitch(html, {
+          isOn: (verdict) => Option.contains(draft.verdict, verdict),
+          picked: (verdict) => DecideMessage.PickedVerdict({ verdict }),
+        }),
+        pipe(
+          draft.verdict,
+          Option.map((verdict) => DecideForm(html, { verdict, draft, aims })),
+          Option.getOrNull,
+        ),
+      );
+    },
+  })
+  .pipe(Component.provide(judging));
