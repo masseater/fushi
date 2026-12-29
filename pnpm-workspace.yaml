@@ -1,6 +1,5 @@
 packages:
   - apps/*
-  - libs/*
 
 registry: https://npm.flatt.tech/
 networkConcurrency: 8
@@ -19,16 +18,15 @@ catalog:
   "@opentelemetry/exporter-logs-otlp-http": 0.303.0
   "@opentelemetry/browser-sdk": 0.11.0
   "@opentelemetry/browser-instrumentation": 0.15.0
-  "@r_masseater/fumx": 0.17.4
-  "@r_masseater/fumx-rules": 0.2.4
-  "@r_masseater/desktop-shell": &desktop-shell 0.15.0
-  "@r_masseater/msch": 0.207.3
+  "@r_masseater/fumx": 0.21.1
+  "@r_masseater/fumx-rules": 0.6.1
+  "@r_masseater/desktop-shell": &desktop-shell 0.16.1
+  "@r_masseater/msch": 0.213.1
   "@effect/vitest": 4.2.2
   "@types/node": 26.6.12
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
   lucide: 1.96.0
-  "@r_masseater/dorvelin": 0.1.0
-  oxlint-tsgolint: 7.1.2000
+  "@r_masseater/dorvelin": 0.1.1
   "@tauri-apps/api": 2.13.0
   "@tauri-apps/cli": 2.13.1
   "@vitest/browser-playwright": 5.1.2
@@ -37,8 +35,8 @@ catalogs:
   stack:
     "@effect/tsgo": 0.80.0
     effect: 4.2.2
-    fallow: 3.59.1
-    fallow-type-aware: 3.59.1
+    fallow: 4.1.0
+    fallow-type-aware: 4.1.0
     tsrs: 7.1.0
     typescript: 7.1.2
     vite-plus: 1.12.0
@@ -82,13 +80,11 @@ minimumReleaseAgeExclude:
   - "@effect/*"
   - vite-plus
   - oxlint
-  - oxlint-tsgolint
   - oxfmt
   - tsrs
   - vitest
   - "@voidzero-dev/*"
   - "@oxlint/*"
-  - "@oxlint-tsgolint/*"
   - "@oxfmt/*"
   - "@oxc-project/*"
   - "@tsrs/*"
