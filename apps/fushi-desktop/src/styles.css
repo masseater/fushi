@@ -244,8 +244,8 @@
     outline: none;
     transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 
-    &:has(> svg) {
-      padding-inline: 0.625rem;
+    &:has(svg) {
+      padding-inline: var(--with-icon, 0.625rem);
     }
 
     &:hover {
@@ -278,12 +278,10 @@
   }
 
   .button-icon {
+    --with-icon: 0;
+
     width: 1.5rem;
     height: 1.5rem;
-
-    &:has(> svg) {
-      padding: 0;
-    }
 
     & .icon {
       width: 0.75rem;
@@ -543,14 +541,6 @@
       padding: 0.5rem;
     }
 
-    & tbody tr {
-      border-bottom-width: 1px;
-
-      &:hover {
-        background: color-mix(in oklab, var(--muted) 50%, transparent);
-      }
-    }
-
     & .category {
       font-weight: 600;
     }
@@ -562,6 +552,14 @@
 
     & th.count {
       width: 4rem;
+    }
+  }
+
+  .category-row {
+    border-bottom-width: 1px;
+
+    &:hover {
+      background: color-mix(in oklab, var(--muted) 50%, transparent);
     }
   }
 

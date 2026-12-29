@@ -19,13 +19,15 @@ const CategoryRow =
   ({ id: category, name, views }: Category): View.Content<Msg> => {
     const { aims, rules, suggestions } = countsOf(library)({ style, category });
     const href = AppRoute.Category.href({ params: { style, category } });
-    return html.tr.children(
-      html.td.class("category").children(html.a.attr("href", href).children(name)),
-      html.td.class("quiet").children(Arr.join(views, LABELS.comma)),
-      Count(html, aims),
-      Count(html, rules),
-      Count(html, suggestions),
-    );
+    return html.tr
+      .class("category-row")
+      .children(
+        html.td.class("category").children(html.a.attr("href", href).children(name)),
+        html.td.class("quiet").children(Arr.join(views, LABELS.comma)),
+        Count(html, aims),
+        Count(html, rules),
+        Count(html, suggestions),
+      );
   };
 
 /** @stability experimental */
